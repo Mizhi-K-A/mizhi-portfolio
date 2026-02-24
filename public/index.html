@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mizhi K A | Professional Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <div class="brand">
+                <div class="logo">M</div>
+                <h2>Mizhi K A.</h2>
+                <p class="title">Full Stack Developer</p>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#home" class="nav-item">01. Home</a>
+                <a href="#about" class="nav-item">02. About Me</a>
+                <a href="#skills" class="nav-item">03. Expertise</a>
+                <a href="#contact" class="nav-item">04. Contact</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>&copy; 2026 M.K.A.</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="content-area">
+        
+        <section id="home" class="page-section hero-section">
+            <p class="accent-text">Hello, my name is</p>
+            <h1 class="hero-title">MIZHI K A.</h1>
+            <h2 class="hero-subtitle">I engineer digital solutions.</h2>
+            <p class="hero-description">
+                I am a software developer specializing in building exceptional, high-performance websites and applications. Currently focused on creating clean, user-centric digital experiences.
+            </p>
+            <a href="#contact" class="cta-button">Get In Touch</a>
+        </section>
+
+        <section id="about" class="page-section">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <div class="line"></div>
+            </div>
+            <div class="about-content">
+                <p>My journey into software development started with a deep curiosity for how digital systems operate behind the scenes. Fast-forward to today, and I have had the opportunity to build robust web applications using modern frameworks.</p>
+                <p>I believe in writing clean, maintainable code and designing interfaces that feel intuitive. When I am not coding, I am constantly researching new architectural patterns and optimizing my development workflow.</p>
+            </div>
+        </section>
+
+        <section id="skills" class="page-section">
+            <div class="section-header">
+                <h2>Technical Expertise</h2>
+                <div class="line"></div>
+            </div>
+            <p class="skills-intro">Here are a few technologies I have been working with recently:</p>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4>Frontend</h4>
+                    <ul>
+                        <li>▹ HTML5 & CSS3</li>
+                        <li>▹ JavaScript (ES6+)</li>
+                        <li>▹ Responsive UI/UX</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h4>Backend</h4>
+                    <ul>
+                        <li>▹ Node.js</li>
+                        <li>▹ Express.js</li>
+                        <li>▹ RESTful APIs</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h4>Tools & Systems</h4>
+                    <ul>
+                        <li>▹ Git & GitHub</li>
+                        <li>▹ Command Line / Terminal</li>
+                        <li>▹ JSON Database Management</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-section">
+            <div class="section-header">
+                <h2>Initiate Contact</h2>
+                <div class="line"></div>
+            </div>
+            <p class="contact-text">Whether you have a question, a project proposal, or just want to connect, my inbox is open. Fill out the form below and my backend system will log your inquiry.</p>
+            
+            <form id="contactForm" class="elegant-form">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="cta-button submit-btn">Transmit Message</button>
+            </form>
+        </section>
+
+    </main>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.textContent = 'Sending...';
+            
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:3001/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if(response.ok) {
+                    alert('Message securely transmitted to the database!');
+                    e.target.reset();
+                } else {
+                    alert('Transmission failed. Check server logs.');
+                }
+            } catch (error) {
+                alert('Connection Error. Make sure your Node server is running on Port 3001.');
+            } finally {
+                submitBtn.textContent = 'Transmit Message';
+            }
+        });
+    </script>
+</body>
+</html>
